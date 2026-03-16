@@ -10,6 +10,15 @@ class Parameters(BaseModel):
     transfers_json_path: str = 'data/transfers.json'
     bills_json_path: str = 'data/bills.json'
 
+class TenantSettlement(BaseModel):
+    tenant_name: str          # Imię i nazwisko najemcy
+    month: int                # Miesiąc rozliczenia
+    year: int                 # Rok rozliczenia
+    apartment_settlement: str # ID rozliczenia mieszkania którego to dotyczy
+    rent_share: float         # Kwota do zapłaty za czynsz 
+    bills_share: float        # Kwota do zapłaty za rachunki 
+    total_transfers: float    # Suma przelewów wykonanych przez najemcę
+    balance: float            # Suma przelewów minus suma kosztów
 
 class Room(BaseModel):
     name: str
